@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Гостевая книга</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Гостевая книга</h1>
+    <div class="versions">
+      <div class="version-badge">Frontend: <span id="frontend-version">…</span></div>
+      <div class="version-badge">Backend: <span id="backend-version">…</span></div>
+      <div class="version-badge">Replica: <span id="replica-id">…</span></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>Оставить сообщение</h2>
+      <form id="guestbook-form">
+        <input id="input-author" type="text" placeholder="Ваше имя" maxlength="100" required />
+        <textarea id="input-message" placeholder="Ваше сообщение" maxlength="1000" required></textarea>
+        <div id="error-msg"></div>
+        <button id="submit-btn" type="submit">Отправить</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Сообщения</h2>
+      <div id="messages-list"></div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+# Go
+backend/server
+backend/guestbook
+backend/vendor/
+*.exe
+
+
+# Env / secrets
+.env
+*.env
+*.pem
+*.key
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Docker
+.dockerignore
+
+# Yandex Cloud credentials
+sa-key.json
+service-account-key.json

@@ -1,0 +1,84 @@
+openapi: "3.0.0"
+info:
+  title: Guestbook API Gateway
+  version: 1.0.0
+
+# Плейсхолдеры подставляются скриптом deploy-container.sh:
+#   CONTAINER_ID      — ID Serverless Container бэкенда
+#   BUCKET_NAME       — имя бакета Object Storage с фронтендом
+#   SA_ID             — ID сервис-аккаунта для вызова контейнера и чтения бакета
+
+paths:
+  /api/version:
+    get:
+      summary: Backend version and replica info
+      operationId: getVersion
+      x-yc-apigateway-integration:
+        type: serverless_containers
+        container_id: "${CONTAINER_ID}"
+        service_account_id: "${SA_ID}"
+
+  /api/messages:
+    get:
+      summary: List messages
+      operationId: listMessages
+      x-yc-apigateway-integration:
+        type: serverless_containers
+        container_id: "${CONTAINER_ID}"
+        service_account_id: "${SA_ID}"
+    post:
+      summary: Add message
+      operationId: addMessage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                author:
+                  type: string
+                message:
+                  type: string
+      x-yc-apigateway-integration:
+        type: serverless_containers
+        container_id: "${CONTAINER_ID}"
+        service_account_id: "${SA_ID}"
+
+  /api/{path+}:
+    x-yc-apigateway-any-method:
+      summary: Proxy all other /api/* requests to backend container
+      parameters:
+        - name: path
+          in: path
+          required: false
+          schema:
+            type: string
+      x-yc-apigateway-integration:
+        type: serverless_containers
+        container_id: "${CONTAINER_ID}"
+        service_account_id: "${SA_ID}"
+
+  /{filename}:
+    get:
+      summary: Static frontend files
+      parameters:
+        - name: filename
+          in: path
+          required: false
+          schema:
+            type: string
+      x-yc-apigateway-integration:
+        type: object_storage
+        bucket: "${BUCKET_NAME}"
+        object: "{filename}"
+        service_account_id: "${SA_ID}"
+
+  /:
+    get:
+      summary: Frontend index page
+      x-yc-apigateway-integration:
+        type: object_storage
+        bucket: "${BUCKET_NAME}"
+        object: "index.html"
+        service_account_id: "${SA_ID}"
