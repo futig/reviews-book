@@ -67,9 +67,35 @@ yc iam access-key create --service-account-id $SA_ID
 
 ### Требования
 
-- [`yc` CLI](https://yandex.cloud/ru/docs/cli/quickstart) — авторизован (`yc init`)
-- Docker — авторизован в Registry (`yc container registry configure-docker`)
+- [`yc` CLI](https://yandex.cloud/ru/docs/cli/quickstart) — установлен и авторизован
+- Docker — установлен и авторизован в Registry
 - AWS CLI — для загрузки статики в Object Storage
+
+### Первоначальная настройка инструментов
+
+**1. Авторизация yc CLI**
+
+```bash
+yc init
+```
+
+Команда откроет браузер для входа через Яндекс ID, затем предложит выбрать облако и папку. После этого `yc iam create-token` будет генерировать IAM-токены автоматически — именно он используется в `init-db.sh` для доступа к YDB.
+
+**2. Авторизация Docker в Yandex Container Registry**
+
+```bash
+yc container registry configure-docker
+```
+
+Настраивает Docker credential helper — после этого `docker push cr.yandex/...` работает без явного `docker login`.
+
+**3. Настройка AWS CLI для Object Storage**
+
+```bash
+aws configure set default.region ru-central1
+```
+
+`AWS_ACCESS_KEY_ID` и `AWS_SECRET_ACCESS_KEY` скрипт берёт из переменных окружения через `source .env`, отдельно настраивать не нужно.
 
 ### Первый деплой (один раз)
 
